@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outrank Movie Tokens</title>
+    <script>
+        // Route to movie data based on path
+        const path = window.location.pathname;
+        const movieMatch = path.match(/\/movie\/(\w+)/);
+        
+        if (movieMatch) {
+            const movieId = movieMatch[1];
+            window.location.replace(`./movie-data.html?movie=${movieId}`);
+        } else {
+            // Show landing page
+            document.addEventListener('DOMContentLoaded', function() {
+                showLandingPage();
+            });
+        }
+        
+        function showLandingPage() {
+            document.body.innerHTML = `
+                <div style="font-family: Arial, sans-serif; text-align: center; padding: 50px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; color: white;">
+                    <h1>🎬 Outrank Movie Tokens</h1>
+                    <p style="font-size: 18px; margin: 30px 0;">Scan a movie token QR code to view its data</p>
+                    <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 15px; max-width: 500px; margin: 0 auto;">
+                        <h3>Quick Links:</h3>
+                        <div style="display: grid; gap: 15px; margin-top: 20px;">
+                            <a href="./movie-data.html?movie=mov001" style="background: #27AE60; color: white; padding: 15px; border-radius: 8px; text-decoration: none; font-weight: bold;">MOV001 - John Carter</a>
+                            <a href="./movie-data.html?movie=mov007" style="background: #E74C3C; color: white; padding: 15px; border-radius: 8px; text-decoration: none; font-weight: bold;">MOV007 - Avengers: Endgame</a>
+                            <a href="./movie-data.html?movie=mov025" style="background: #3498DB; color: white; padding: 15px; border-radius: 8px; text-decoration: none; font-weight: bold;">MOV025 - The Dark Knight</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</head>
+<body>
+    <div style="font-family: Arial, sans-serif; text-align: center; padding: 50px; color: #666;">
+        <p>Loading...</p>
+    </div>
+</body>
+</html>

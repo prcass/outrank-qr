@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Token Data - Outrank Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            color: #333;
+        }
+        
+        .movie-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .movie-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2C3E50;
+        }
+        
+        .movie-code {
+            font-size: 14px;
+            color: #666;
+            background: #f8f9fa;
+            padding: 5px 12px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        
+        .movie-tags {
+            margin: 25px 0;
+        }
+        
+        .tag-section {
+            margin-bottom: 15px;
+        }
+        
+        .tag-label {
+            font-size: 12px;
+            font-weight: bold;
+            color: #666;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 6px 12px;
+            margin: 3px;
+            border-radius: 15px;
+            font-size: 14px;
+            font-weight: bold;
+            color: white;
+        }
+        
+        /* Tag colors matching the token system */
+        .tag-rating { background: #F39C12; }
+        .tag-studio { background: #2980B9; }
+        .tag-release { background: #27AE60; }
+        .tag-ultra-budget { background: #C0392B; }
+        .tag-high-budget { background: #8B0000; }
+        .tag-mid-budget { background: #E74C3C; }
+        .tag-modest-budget { background: #E67E22; }
+        .tag-action { background: #E74C3C; }
+        .tag-superhero { background: #3498DB; }
+        .tag-comedy { background: #F1C40F; }
+        .tag-drama { background: #8E44AD; }
+        .tag-animation { background: #E91E63; }
+        .tag-original { background: #9370DB; }
+        .tag-sequel { background: #32CD32; }
+        .tag-franchise { background: #FF1493; }
+        .tag-adaptation { background: #CD853F; }
+        .tag-reboot { background: #FF69B4; }
+        .tag-prequel { background: #20B2AA; }
+        .tag-finale { background: #8B4513; }
+        
+        .movie-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            color: #666;
+        }
+        
+        .info-value {
+            color: #333;
+        }
+        
+        .tier-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-top: 15px;
+        }
+        
+        .tier-premium { background: #FFD700; color: #333; }
+        .tier-standard { background: #C0C0C0; color: #333; }
+        .tier-basic { background: #CD7F32; color: white; }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .outrank-logo {
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .error-message {
+            text-align: center;
+            color: #e74c3c;
+            background: #ffe6e6;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="movieData">
+            <!-- Movie data will be populated here -->
+        </div>
+    </div>
+
+    <script>
+        // Movie database from production system
+        const movieDatabase = {
+            'mov001': { name: 'John Carter', tags: ['PG-13 Rating', 'Ultra Budget $200M+', 'Action/Adventure', 'Original Story'], tier: 'Premium' },
+            'mov002': { name: 'Iron Man 2', tags: ['Major Studio', 'Ultra Budget $200M+', 'Superhero/Sci-Fi', 'Sequel'], tier: 'Premium' },
+            'mov003': { name: 'Despicable Me 2', tags: ['Wide Release', 'Mid Budget $50-99M', 'Comedy/Family', 'Franchise Entry'], tier: 'Premium' },
+            'mov004': { name: 'Gone Girl', tags: ['PG-13 Rating', 'Mid Budget $50-99M', 'Drama/Thriller', 'Adaptation'], tier: 'Premium' },
+            'mov005': { name: 'The Lion King (2019)', tags: ['Major Studio', 'Ultra Budget $200M+', 'Animation', 'Reboot/Remake'], tier: 'Premium' },
+            'mov006': { name: 'X-Men: First Class', tags: ['Wide Release', 'High Budget $100-199M', 'Action/Adventure', 'Prequel'], tier: 'Premium' },
+            'mov007': { name: 'Avengers: Endgame', tags: ['PG-13 Rating', 'Ultra Budget $200M+', 'Superhero/Sci-Fi', 'Final Chapter'], tier: 'Premium' },
+            'mov008': { name: 'Paddington', tags: ['Major Studio', 'Mid Budget $50-99M', 'Comedy/Family', 'Adaptation'], tier: 'Premium' },
+            'mov009': { name: 'Blade Runner 2049', tags: ['Wide Release', 'High Budget $100-199M', 'Drama/Thriller'], tier: 'Standard' },
+            'mov010': { name: 'Frozen', tags: ['Wide Release', 'High Budget $100-199M', 'Animation'], tier: 'Standard' },
+            'mov011': { name: 'Mad Max: Fury Road', tags: ['Major Studio', 'High Budget $100-199M', 'Action/Adventure'], tier: 'Standard' },
+            'mov012': { name: 'Deadpool', tags: ['Wide Release', 'Mid Budget $50-99M', 'Superhero/Sci-Fi'], tier: 'Standard' },
+            'mov013': { name: 'School of Rock', tags: ['PG-13 Rating', 'Modest Budget <$50M', 'Comedy/Family'], tier: 'Standard' },
+            'mov014': { name: 'The Revenant', tags: ['Major Studio', 'High Budget $100-199M', 'Drama/Thriller'], tier: 'Standard' },
+            'mov015': { name: 'Spider-Man: Into the Spider-Verse', tags: ['PG-13 Rating', 'Mid Budget $50-99M', 'Animation'], tier: 'Standard' },
+            'mov016': { name: 'Baby Driver', tags: ['PG-13 Rating', 'Modest Budget <$50M', 'Drama/Thriller'], tier: 'Standard' },
+            'mov017': { name: 'Black Panther', tags: ['Wide Release', 'Ultra Budget $200M+', 'Superhero/Sci-Fi'], tier: 'Standard' },
+            'mov018': { name: 'Jurassic World', tags: ['Wide Release', 'High Budget $100-199M', 'Sequel'], tier: 'Standard' },
+            'mov019': { name: 'The Fast and the Furious', tags: ['PG-13 Rating', 'Modest Budget <$50M', 'Franchise Entry'], tier: 'Standard' },
+            'mov020': { name: 'The Martian', tags: ['Major Studio', 'High Budget $100-199M', 'Original Story'], tier: 'Standard' },
+            'mov021': { name: 'Pirates of the Caribbean: Dead Men Tell No Tales', tags: ['Wide Release', 'Ultra Budget $200M+', 'Reboot/Remake'], tier: 'Standard' },
+            'mov022': { name: 'Rogue One: A Star Wars Story', tags: ['PG-13 Rating', 'High Budget $100-199M', 'Prequel'], tier: 'Standard' },
+            'mov023': { name: 'Logan', tags: ['Major Studio', 'High Budget $100-199M', 'Final Chapter'], tier: 'Standard' },
+            'mov024': { name: 'La La Land', tags: ['Wide Release', 'Drama/Thriller', 'Original Story'], tier: 'Standard' },
+            'mov025': { name: 'The Dark Knight', tags: ['PG-13 Rating', 'Drama/Thriller', 'Sequel'], tier: 'Standard' },
+            'mov026': { name: 'Toy Story 3', tags: ['Major Studio', 'Animation', 'Franchise Entry'], tier: 'Standard' },
+            'mov027': { name: 'Wonder Woman', tags: ['Wide Release', 'Action/Adventure', 'Adaptation'], tier: 'Standard' },
+            'mov028': { name: 'Dredd', tags: ['Modest Budget <$50M', 'Superhero/Sci-Fi', 'Reboot/Remake'], tier: 'Standard' },
+            'mov029': { name: 'Monsters University', tags: ['Ultra Budget $200M+', 'Comedy/Family', 'Prequel'], tier: 'Standard' },
+            'mov030': { name: 'Harry Potter and the Deathly Hallows – Part 2', tags: ['Ultra Budget $200M+', 'Action/Adventure', 'Final Chapter'], tier: 'Standard' },
+            'mov031': { name: 'The Iron Giant', tags: ['Modest Budget <$50M', 'Animation', 'Original Story'], tier: 'Standard' },
+            'mov032': { name: 'John Wick: Chapter 2', tags: ['Modest Budget <$50M', 'Action/Adventure', 'Sequel'], tier: 'Standard' },
+            'mov033': { name: 'Avengers: Infinity War', tags: ['PG-13 Rating', 'Ultra Budget $200M+'], tier: 'Basic' },
+            'mov034': { name: 'Get Out', tags: ['Major Studio', 'Modest Budget <$50M'], tier: 'Basic' },
+            'mov035': { name: 'The Greatest Showman', tags: ['Wide Release', 'Mid Budget $50-99M'], tier: 'Basic' },
+            'mov036': { name: 'Captain America: The First Avenger', tags: ['Superhero/Sci-Fi', 'Franchise Entry'], tier: 'Basic' },
+            'mov037': { name: 'The Jungle Book (2016)', tags: ['Comedy/Family', 'Adaptation'], tier: 'Basic' },
+            'mov038': { name: 'A Star Is Born (2018)', tags: ['Drama/Thriller', 'Reboot/Remake'], tier: 'Basic' },
+            'mov039': { name: 'How to Train Your Dragon: The Hidden World', tags: ['Animation', 'Final Chapter'], tier: 'Basic' },
+            'mov040': { name: 'Sicario', tags: ['Mid Budget $50-99M', 'Prequel'], tier: 'Basic' }
+        };
+
+        function getTagClass(tagName) {
+            const tagMap = {
+                'PG-13 Rating': 'tag-rating',
+                'Major Studio': 'tag-studio',
+                'Wide Release': 'tag-release',
+                'Ultra Budget $200M+': 'tag-ultra-budget',
+                'High Budget $100-199M': 'tag-high-budget',
+                'Mid Budget $50-99M': 'tag-mid-budget',
+                'Modest Budget <$50M': 'tag-modest-budget',
+                'Action/Adventure': 'tag-action',
+                'Superhero/Sci-Fi': 'tag-superhero',
+                'Comedy/Family': 'tag-comedy',
+                'Drama/Thriller': 'tag-drama',
+                'Animation': 'tag-animation',
+                'Original Story': 'tag-original',
+                'Sequel': 'tag-sequel',
+                'Franchise Entry': 'tag-franchise',
+                'Adaptation': 'tag-adaptation',
+                'Reboot/Remake': 'tag-reboot',
+                'Prequel': 'tag-prequel',
+                'Final Chapter': 'tag-finale'
+            };
+            return tagMap[tagName] || 'tag-default';
+        }
+
+        function getMovieFromURL() {
+            const path = window.location.pathname;
+            const movieMatch = path.match(/\/movie\/(\w+)/);
+            if (movieMatch) {
+                return movieMatch[1].toLowerCase();
+            }
+            
+            // Fallback to URL params
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('movie') || urlParams.get('id');
+        }
+
+        function displayMovie(movieId) {
+            const movie = movieDatabase[movieId];
+            const container = document.getElementById('movieData');
+            
+            if (!movie) {
+                container.innerHTML = `
+                    <div class="error-message">
+                        <h2>Movie Not Found</h2>
+                        <p>Movie ID "${movieId}" not found in our database.</p>
+                        <p>Valid movie IDs: mov001 - mov040</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const tagsHTML = movie.tags.map(tag => 
+                `<span class="tag ${getTagClass(tag)}">${tag}</span>`
+            ).join('');
+
+            container.innerHTML = `
+                <div class="movie-header">
+                    <div class="movie-title">${movie.name}</div>
+                    <div class="movie-code">${movieId.toUpperCase()}</div>
+                    <div class="tier-badge tier-${movie.tier.toLowerCase()}">${movie.tier} Token</div>
+                </div>
+                
+                <div class="movie-tags">
+                    <div class="tag-label">Token Tags</div>
+                    ${tagsHTML}
+                </div>
+                
+                <div class="movie-info">
+                    <div class="info-row">
+                        <span class="info-label">Token Tier:</span>
+                        <span class="info-value">${movie.tier}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Tag Count:</span>
+                        <span class="info-value">${movie.tags.length} tags</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Movie Code:</span>
+                        <span class="info-value">${movieId.toUpperCase()}</span>
+                    </div>
+                </div>
+                
+                <div class="footer">
+                    <div class="outrank-logo">🎬 OUTRANK GAME</div>
+                    <p>Scan movie tokens to view their data<br>
+                    Collect, rank, and compete!</p>
+                </div>
+            `;
+        }
+
+        // Initialize page
+        window.addEventListener('load', function() {
+            const movieId = getMovieFromURL();
+            if (movieId) {
+                displayMovie(movieId);
+            } else {
+                document.getElementById('movieData').innerHTML = `
+                    <div class="error-message">
+                        <h2>No Movie Specified</h2>
+                        <p>Please scan a movie token QR code or specify a movie ID.</p>
+                        <p>Example: ?movie=mov001</p>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>
